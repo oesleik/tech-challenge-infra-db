@@ -49,7 +49,7 @@ Publicado ([`terraform/contract.tf`](terraform/contract.tf)):
 
 | Parâmetro | Consumido por |
 |---|---|
-| `/tech-challenge/db/address` | app (`DB_HOST`), lambda |
+| `/tech-challenge/db/address` | app e execucao (`DB_HOST`), lambda |
 | `/tech-challenge/db/port` | lambda |
 | `/tech-challenge/db/name` | lambda |
 | `/tech-challenge/db/security_group_id` | lambda (regra de ingress) |
@@ -84,7 +84,7 @@ Deploy:  infra-k8s → infra-db → app → lambda
 Destroy: lambda → app → infra-db → infra-k8s
 ```
 
-O **Destroy** deste repositório se recusa a rodar enquanto existirem parâmetros em `/tech-challenge/{app,lambda}`. Sem essa verificação, o destroy do security group ficaria preso até o timeout por causa da regra da Lambda.
+O **Destroy** deste repositório se recusa a rodar enquanto existirem parâmetros em `/tech-challenge/{app,execucao,lambda}`. Sem essa verificação, o destroy do security group ficaria preso até o timeout por causa da regra da Lambda.
 
 ### Execução local (opcional)
 

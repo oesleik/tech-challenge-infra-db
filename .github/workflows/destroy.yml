@@ -1,6 +1,6 @@
 name: Destroy
 
-# Manual. Terceiro da cadeia de destroy: lambda -> app -> infra-db -> infra-k8s.
+# Manual. Depois da lambda, da app e da execucao, e antes do infra-k8s.
 on:
   workflow_dispatch:
     inputs:
@@ -59,12 +59,12 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       # Fail-fast do contrato: a Lambda tem uma regra no SG do RDS (o destroy do SG travaria
-      # até o timeout) e a app perderia o banco com os pods de pé.
+      # até o timeout) e a app e a Execução perderiam o banco com os pods de pé.
       - name: Require dependents destroyed
         run: |
           set -eu
           blocked=0
-          for scope in lambda app; do
+          for scope in lambda execucao app; do
             names="$(aws ssm get-parameters-by-path --path "${SSM_PREFIX}/${scope}" --recursive \
               --query 'Parameters[].Name' --output text)"
             if [ -n "$names" ]; then
